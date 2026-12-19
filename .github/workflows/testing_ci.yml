@@ -1,0 +1,28 @@
+on:
+  pull_request:
+  merge_group:
+
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Bazel
+        uses: bazel-contrib/setup-bazel@0.19.2
+        with:
+          # Cache the Bazel binary downloaded by Bazelisk
+          bazelisk-cache: true
+          # Cache build artifacts per workflow
+          disk-cache: ${{ github.workflow }}
+          # Cache external dependencies (Bzlmod / WORKSPACE)
+          repository-cache: true
+          # Prevent PRs from polluting the shared cache while still reading from it
+          cache-save: ${{ github.event_name != 'pull_request' }}
+
+      - name: Build
+        run: bazel build //...
+
+      - name: Test
+        run: bazel test //...

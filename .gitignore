@@ -1,0 +1,15 @@
+# Bazel output symlinks
+/bazel-*
+
+# Rust build outputs
+target/
+
+# Local development environment
+.venv/
+.env
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
