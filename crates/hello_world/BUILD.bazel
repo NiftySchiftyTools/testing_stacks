@@ -1,7 +1,13 @@
-load("@rules_rust//rust:defs.bzl", "rust_binary")
+load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_test")
 
 rust_binary(
     name = "hello_world",
     srcs = ["src/main.rs"],
-    deps = ["@crates//:rand"],
+    deps = [],
+)
+
+rust_test(
+    name = "hello_world_test",
+    srcs = ["tests/tests.rs"],
+    deps = [],
 )
